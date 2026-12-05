@@ -1,0 +1,1 @@
+export function localRepository(storage=globalThis.localStorage){const key='expense-tracker-v1';const read=()=>JSON.parse(storage.getItem(key)||'[]');const write=rows=>storage.setItem(key,JSON.stringify(rows));return {async list(){return read()},async put(row){write([...read().filter(x=>x.id!==row.id),row])},async remove(id){write(read().filter(x=>x.id!==id))}}}
